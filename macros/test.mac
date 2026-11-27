@@ -1,0 +1,17 @@
+/run/initialize
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+/gun/particle gamma
+/gun/energy 662 keV
+/gun/position 0 0 -15 cm
+/gun/direction 0 0 1
+
+/NaI/det/resolution 0.07
+/NaI/det/threshold 0.5 keV
+/NaI/det/noiseEnabled true
+/NaI/det/noiseSigma 1.0 keV
+
+/run/printProgress 1000
+/run/beamOn 10000

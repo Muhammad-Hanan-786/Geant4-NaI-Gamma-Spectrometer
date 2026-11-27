@@ -1,0 +1,94 @@
+#============================================================================
+# vis.mac — Visualisation setup macro
+#
+# Purpose:
+#   Configures the Geant4 3D viewer (OpenGL via Qt or X11) and draws the
+#   detector geometry. Called from init_vis.mac.
+#
+# This macro:
+#   1. Creates a viewer (OpenGL window)
+#   2. Sets background colour and view angle
+#   3. Draws the detector geometry (volumes)
+#   4. Optionally draws particle tracks
+#
+# Geant4 Visualisation Driver Hierarchy:
+#   G4VisExecutive (initialised in main.cpp)
+#   └── G4VisManager
+#       └── G4OpenGLStoredQtViewer  (preferred if Qt is available)
+#       └── G4OpenGLImmediateXViewer (fallback for X11 without Qt)
+#       └── G4OpenGLStoredXViewer   (another X11 option)
+#
+# The "/vis/open OGL" command lets Geant4 choose the best available driver.
+#============================================================================
+
+# ── Open a viewer ─────────────────────────────────────────────────────────────
+# /vis/open: Opens a visualisation viewer.
+#   OGL:       OpenGL driver (Qt or X11 depending on build configuration)
+#   600x600:   Window size in pixels (width x height)
+/vis/open OGL 600x600
+
+# ── Configure the viewer ──────────────────────────────────────────────────────
+
+# Set background colour to dark (more professional than white for HEP plots).
+# G4Colour (r g b): values in [0.0, 1.0]
+#   0.05 0.05 0.1 = very dark navy blue
+/vis/viewer/set/background 0.05 0.05 0.1
+/vis/viewer/set/style surface
+/vis/viewer/set/auxiliaryEdge true
+
+# Set the viewing angle.
+# /vis/viewer/set/viewpointThetaPhi θ φ:
+#   θ = polar angle from Z-axis [degrees]
+#   φ = azimuthal angle [degrees]
+#   70 20 gives a comfortable oblique view of a cylindrical detector.
+/vis/viewer/set/viewpointThetaPhi 70 20
+
+# ── Draw the geometry ─────────────────────────────────────────────────────────
+
+# /vis/drawVolume: Draws the complete geometry tree starting from the world.
+# This renders all volumes according to their G4VisAttributes settings
+# (set in DetectorConstruction: world=invisible, crystal=cyan).
+/vis/drawVolume
+
+# /vis/viewer/flush: Renders the current scene immediately.
+# Without this, the drawing may be deferred until the first event runs.
+/vis/viewer/flush
+
+# ── Coordinate axes ───────────────────────────────────────────────────────────
+# Draw XYZ axes at the origin for orientation reference.
+# /vis/scene/add/axes x_origin y_origin z_origin length [unit]
+/vis/scene/add/axes 0 0 0 5 cm
+
+# ── Configure particle track display ─────────────────────────────────────────
+# Show particle trajectories during interactive running.
+# /vis/scene/add/trajectories: Adds trajectory drawing to the scene.
+#   smooth: Draw smooth curves (not jagged steps)
+/vis/scene/add/trajectories smooth
+
+# /vis/modeling/trajectories/create/drawByParticleID: Colour tracks by
+# particle type — makes it easy to distinguish gammas (green), electrons
+# (red), positrons (blue), etc.
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set gamma       green
+/vis/modeling/trajectories/drawByParticleID-0/set e-          red
+/vis/modeling/trajectories/drawByParticleID-0/set e+          blue
+
+# /vis/scene/endOfEventAction: Controls when the scene is refreshed.
+#   accumulate: Accumulate tracks from ALL events (keep all visible)
+#   refresh   : Clear and redraw at the end of each event
+# Use 'accumulate' to see multiple gamma tracks at once.
+# Use 'refresh' to see one event at a time.
+/vis/scene/endOfEventAction accumulate
+
+# ── Initial diagnostic run ────────────────────────────────────────────────────
+# Run 10 events to show some particle tracks in the viewer.
+# This helps verify the geometry and particle gun are correct
+# before running a full production simulation.
+/run/beamOn 10
+
+# ── GUI hint ──────────────────────────────────────────────────────────────────
+# The viewer is now open. You can:
+#   - Rotate: hold left mouse button and drag
+#   - Zoom:   scroll wheel or right mouse button
+#   - Pan:    hold middle mouse button and drag
+#   - Type commands in the terminal or use the Qt GUI buttons (gui.mac)

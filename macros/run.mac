@@ -1,0 +1,79 @@
+#============================================================================
+# run.mac — Batch simulation macro for production running
+#
+# Purpose:
+#   Executes a full production simulation without visualisation.
+#   Used for generating statistics-rich energy spectra for analysis.
+#
+# Usage:
+#   ./NaISpectrometer run.mac
+#
+# This runs in batch mode (no GUI, no OpenGL window).
+# Output: output/NaISpectrometer.root
+#
+# Typical run times (approximate, Intel Core i7):
+#   100,000 events:   ~10 seconds
+#   1,000,000 events: ~100 seconds
+#   5,000,000 events: ~8 minutes
+#
+# For production quality spectra in NaI(Tl) spectroscopy,
+# use at least 1,000,000 events for good statistics at the photopeak.
+#============================================================================
+
+# ── Initialise the Geant4 kernel ─────────────────────────────────────────────
+# Builds geometry, attaches physics, computes cross-section tables.
+/run/initialize
+
+# ── Set verbosity to minimal ──────────────────────────────────────────────────
+# In batch mode with 1M events, suppress all per-event output.
+# Only print run start/end messages.
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# ── Configure the gamma source: Cs-137 ───────────────────────────────────────
+/gun/particle gamma
+/gun/energy 662 keV
+/gun/position 0 0 -15 cm
+/gun/direction 0 0 1
+
+# ── Print initial status ──────────────────────────────────────────────────────
+# Print a summary of the current detector geometry and gun settings.
+/run/printProgress 100000
+
+# ── Run 1,000,000 events ──────────────────────────────────────────────────────
+# This generates ~1M gamma-ray interaction events.
+# Typical spectrum features expected:
+#   - Photopeak at 662 keV (photoelectric absorption)
+#   - Compton edge at ~477 keV
+#   - Compton continuum from 0 to 477 keV
+#   - Backscatter peak at ~184 keV (if backscattering material present)
+#
+# Note: The photopeak appears as a delta function at 662 keV in the
+# simulation (no energy resolution). Real NaI detectors have ~6–7% FWHM
+# at 662 keV due to photoelectron statistics. This broadening can be
+# applied in ROOT analysis as a post-processing Gaussian convolution.
+/run/beamOn 1000000
+
+#============================================================================
+# To simulate other sources, comment the Cs-137 block above and
+# uncomment one of the following:
+#
+# --- Co-60 (run twice, once per line) ---
+# /gun/energy 1173 keV
+# /run/beamOn 1000000
+# /gun/energy 1332 keV
+# /run/beamOn 1000000
+#
+# --- Am-241 ---
+# /gun/energy 59.5 keV
+# /run/beamOn 1000000
+#
+# --- Na-22 (primary gamma) ---
+# /gun/energy 1274.5 keV
+# /run/beamOn 1000000
+#
+# --- Na-22 (annihilation peak) ---
+# /gun/energy 511 keV
+# /run/beamOn 1000000
+#============================================================================

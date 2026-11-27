@@ -1,0 +1,11 @@
+#============================================================================
+# run_ba133.mac — Barium-133 Isotope Simulation Macro (100,000 events)
+#============================================================================
+
+/run/initialize
+
+# Select Barium-133 source mode (356 keV primary gamma)
+/NaI/gen/source Ba133
+
+# Execute 100,000 (1 lac) events for high statistical accuracy
+/run/beamOn 100000

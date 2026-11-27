@@ -1,0 +1,15 @@
+#============================================================================
+# Cs137.mac — Validation Macro for 662 keV Gamma Spectroscopy
+#============================================================================
+
+/run/initialize
+
+# Configure Primary Particle Gun for 662 keV Cs-137 gamma emission
+/NaI/gen/useGPS false
+/gun/particle gamma
+/gun/energy 662.0 keV
+/gun/position 0 0 -15 cm
+/gun/direction 0 0 1
+
+# Execute 100,000 events for high statistics
+/run/beamOn 100000

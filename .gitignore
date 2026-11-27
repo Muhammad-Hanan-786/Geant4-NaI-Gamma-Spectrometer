@@ -1,0 +1,35 @@
+# Build directory and CMake artifacts
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Language server and IDE caches
+.cache/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Compiled binaries and object files
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.exe
+
+# Simulation outputs and temporary files
+output/
+*.root
+temp_opt.mac
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/

@@ -1,0 +1,8 @@
+# Eu-152 Isotope Definition
+/NaI/gen/useGPS true
+
+/gps/particle ion
+/gps/ion 63 152 0 0
+/gps/pos/type Point
+/gps/pos/centre 0 0 -15 cm
+/gps/energy 0.0 keV

@@ -1,0 +1,66 @@
+#============================================================================
+# gui.mac — Qt GUI toolbar configuration
+#
+# Purpose:
+#   Adds custom buttons to the Qt graphical interface toolbar.
+#   These buttons let you run common commands with a single click
+#   instead of typing them in the command prompt.
+#
+# This macro is automatically executed by the Qt driver when it starts.
+# It is NOT called explicitly from main.cpp — Qt loads it from the
+# current directory if it finds a file named "gui.mac".
+#
+# Note: This macro only has effect when the Qt GUI driver is active.
+#       It is silently ignored in terminal mode.
+#
+# Qt GUI layout:
+#   [Run 100]  [Run 1000]  [Run 10000]  |  [Cs137]  [Co60]  [Am241]  [Na22]
+#   [Draw Geometry]  [Clear Tracks]
+#============================================================================
+
+# ── Custom toolbar buttons ────────────────────────────────────────────────────
+
+# /gui/addButton: Adds a button to the Qt toolbar.
+# Syntax: /gui/addButton "Button Label" "command to execute"
+
+# ── Run control buttons ────────────────────────────────────────────────────────
+/gui/addButton "Run 100"    "/run/beamOn 100"
+/gui/addButton "Run 1000"   "/run/beamOn 1000"
+/gui/addButton "Run 10000"  "/run/beamOn 10000"
+/gui/addButton "Run 100000" "/run/beamOn 100000"
+
+# ── Source selection buttons ───────────────────────────────────────────────────
+# Quick buttons to switch between common gamma sources.
+# Each button sets the particle gun energy for a specific source.
+#
+# Cs-137: Single gamma line at 661.66 keV (simplified to 662 keV)
+#         Most common calibration source for NaI detectors.
+/gui/addButton "Cs-137 (662 keV)"  "/gun/energy 662 keV"
+
+# Co-60: Two gamma lines at 1173.2 keV and 1332.5 keV.
+#        Click "Co-60 Line1" then Run, then "Co-60 Line2" then Run.
+/gui/addButton "Co-60 Line1 (1173 keV)"  "/gun/energy 1173 keV"
+/gui/addButton "Co-60 Line2 (1332 keV)"  "/gun/energy 1332 keV"
+
+# Am-241: Low-energy gamma at 59.54 keV.
+#         Tests photoelectric dominance at low energy.
+/gui/addButton "Am-241 (59.5 keV)"  "/gun/energy 59.5 keV"
+
+# Na-22: Gamma at 1274.5 keV + two 511 keV annihilation gammas (from β+).
+#        Here we only shoot the 1274.5 keV line (primary gamma).
+#        The annihilation gammas require a more complex source simulation.
+/gui/addButton "Na-22 (1274.5 keV)" "/gun/energy 1274.5 keV"
+/gui/addButton "Na-22 (511 keV)"    "/gun/energy 511 keV"
+
+# ── Visualisation control buttons ─────────────────────────────────────────────
+/gui/addButton "Draw Geometry"   "/vis/drawVolume"
+/gui/addButton "Clear Tracks"    "/vis/scene/endOfEventAction refresh"
+/gui/addButton "Accumulate Tracks" "/vis/scene/endOfEventAction accumulate"
+
+# ── Geometry modification buttons ─────────────────────────────────────────────
+# Quick buttons to switch between standard detector sizes.
+# After clicking, you must reinitialise: /run/reinitializeMaterials + /run/initialize
+
+/gui/addButton "Crystal 3x3 in"   "/NaI/det/setCrystalRadius 3.81 cm"
+/gui/addButton "Crystal 4x4 in"   "/NaI/det/setCrystalRadius 5.08 cm"
+/gui/addButton "Reinitialize"      "/run/reinitializeMaterials"
