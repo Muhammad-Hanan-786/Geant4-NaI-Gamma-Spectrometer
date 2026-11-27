@@ -4,7 +4,7 @@ An advanced Monte Carlo simulation framework developed using **Geant4** (C++17) 
 
 ---
 
-## 📌 Features & Physical Capabilities
+##  Features & Physical Capabilities
 
 - **Realistic Detector Geometry**:
   - $3\text{ in} \times 3\text{ in}$ ($7.62\text{ cm} \times 7.62\text{ cm}$) NaI(Tl) inorganic scintillation crystal core.
@@ -23,7 +23,7 @@ An advanced Monte Carlo simulation framework developed using **Geant4** (C++17) 
 
 ---
 
-## 📁 Project Directory Structure
+##  Project Directory Structure
 
 ```text
 NaISpectrometer/
@@ -76,7 +76,7 @@ NaISpectrometer/
 
 ---
 
-## 🛠️ Build Instructions
+##  Build Instructions
 
 ### Prerequisites
 - **Geant4** (11.x compiled with C++17)
@@ -97,7 +97,7 @@ cmake --build build -j$(nproc)
 
 ---
 
-## 🚀 Running Simulations
+##  Running Simulations
 
 ### 1. Batch Execution (Macro Files)
 
@@ -127,14 +127,14 @@ Inside the interactive `Idle>` prompt, set the source and run:
 
 ---
 
-## 📊 Outputs & Analysis
+##  Outputs & Analysis
 
-Every simulation run automatically generates and saves outputs to 📁 **`build/output/`**:
+Every simulation run automatically generates and saves outputs to  **`build/output/`**:
 
-- 🖼️ **`build/output/Gamma_Spectrum.png`**: High-resolution spectrum graph with peak FWHM annotations and simulated event count.
-- 📝 **`build/output/Spectroscopy_Analysis_Report.txt`**: Quantitative report with peak centroid energies, FWHM line-widths, and energy resolution percentages.
-- 📊 **`build/output/PerformanceMetrics.csv`**: Absolute efficiency, intrinsic efficiency, peak-to-total ratio, and event counts.
-- 💾 **`build/output/Spectrum.root`**: CERN ROOT histogram file.
+- **`build/output/Gamma_Spectrum.png`**: High-resolution spectrum graph with peak FWHM annotations and simulated event count.
+- **`build/output/Spectroscopy_Analysis_Report.txt`**: Quantitative report with peak centroid energies, FWHM line-widths, and energy resolution percentages.
+- **`build/output/PerformanceMetrics.csv`**: Absolute efficiency, intrinsic efficiency, peak-to-total ratio, and event counts.
+- **`build/output/Spectrum.root`**: CERN ROOT histogram file.
 
 To re-plot manually from your generated data:
 
@@ -144,7 +144,7 @@ python3 analysis/plot_spectrum.py
 
 ---
 
-## 📜 License & Author
+## License & Author
 
 - **Author**: Muhammad Hanan
 - **Project**: Design and Simulation of a NaI(Tl) Gamma-Ray Spectroscopy Detector Using Geant4 (2026)
