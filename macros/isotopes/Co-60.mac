@@ -1,8 +1,0 @@
-# Co-60 Isotope Definition
-/NaI/gen/useGPS true
-
-/gps/particle ion
-/gps/ion 27 60 0 0
-/gps/pos/type Point
-/gps/pos/centre 0 0 -15 cm
-/gps/energy 0.0 keV

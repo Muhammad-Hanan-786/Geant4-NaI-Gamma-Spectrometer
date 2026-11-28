@@ -1,5 +1,5 @@
 #============================================================================
-# Co60.mac — Co-60 Cascade Gamma Spectroscopy Macro (1.173 MeV & 1.332 MeV)
+# run_co60.mac — Co-60 Cascade Gamma Spectroscopy Macro (1.173 MeV & 1.332 MeV)
 #============================================================================
 
 /run/initialize

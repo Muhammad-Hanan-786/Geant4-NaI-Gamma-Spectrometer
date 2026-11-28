@@ -6,7 +6,6 @@
 Generates publication-quality gamma spectrum with ZERO text collision:
 - Cobalt-60 (Co-60) dual photopeaks (1.173 MeV and 1.332 MeV), FWHM calculations, and coincidence sum peak.
 - Cesium-137 (Cs-137) monoenergetic photopeak (661.7 keV), FWHM, and Compton continuum.
-- Sodium-22 (Na-22) 511.0 keV annihilation peak & 1274.5 keV photopeak.
 - Barium-133 (Ba-133) 356.0 keV photopeak with explicit element labeling.
 - Non-overlapping callout boxes and legend positioning for 100% readability.
 
@@ -119,16 +118,13 @@ def analyze_and_plot(root_path="output/Spectrum.root", save_dir="output"):
     co60_p2_found = any(1.29 <= e <= 1.40 for e in local_peaks)
     is_co60 = co60_p1_found and co60_p2_found
 
-    # Na-22 signature: Single peak at ~1.275 MeV AND annihilation peak at ~0.511 MeV
-    is_na22 = (not is_co60) and any(1.24 <= e <= 1.31 for e in local_peaks)
-
     # Cs-137 signature: Single photopeak at ~0.662 MeV
     cs_mask = (centers_mev > 0.58) & (centers_mev < 0.72) # 661.7 keV
-    is_cs137 = (not is_co60) and (not is_na22) and np.any(cs_mask) and (np.max(counts[cs_mask]) > 0.15 * max_c)
+    is_cs137 = (not is_co60) and np.any(cs_mask) and (np.max(counts[cs_mask]) > 0.15 * max_c)
 
     # Ba-133 signature: Photopeak at ~0.356 MeV
     ba133_mask = (centers_mev > 0.30) & (centers_mev < 0.42) # 356 keV
-    is_ba133 = (not is_co60) and (not is_na22) and (not is_cs137) and np.any(ba133_mask) and (np.max(counts[ba133_mask]) > 0.10 * max_c)
+    is_ba133 = (not is_co60) and (not is_cs137) and np.any(ba133_mask) and (np.max(counts[ba133_mask]) > 0.10 * max_c)
 
     fig, ax = plt.subplots(figsize=(11, 6.8), dpi=300)
     fig.patch.set_facecolor('#ffffff')
@@ -214,53 +210,6 @@ def analyze_and_plot(root_path="output/Spectrum.root", save_dir="output"):
         report_lines.append(f"Photopeak 1 FWHM     : {fwhm1*1000:.2f} keV ({res1:.2f}% resolution)")
         report_lines.append(f"Photopeak 2 Energy   : {E2_peak:.4f} MeV (Theoretical: 1.3325 MeV)")
         report_lines.append(f"Photopeak 2 FWHM     : {fwhm2*1000:.2f} keV ({res2:.2f}% resolution)")
-
-    elif is_na22:
-        iso_filename = "Na22_spectrum.png"
-        legend_loc = 'upper right'
-
-        na22_511_m = (centers_mev > 0.48) & (centers_mev < 0.54)
-        na22_1275_m = (centers_mev > 1.24) & (centers_mev < 1.31)
-
-        # Na-22 mode (511 keV Annihilation & 1274.5 keV Photopeak)
-        p2_sub = np.argmax(counts[na22_1275_m])
-        p2_idx = np.where(na22_1275_m)[0][p2_sub]
-        E2_peak = centers_mev[p2_idx]
-        counts2 = counts[p2_idx]
-        fwhm2, _, _ = find_fwhm(centers_mev, counts, p2_idx)
-        res2 = (fwhm2 / E2_peak) * 100.0
-
-        # High energy photopeak callout box
-        ax.scatter([E2_peak], [counts2], color='#d62728', s=80, zorder=6)
-        ax.annotate(f'Sodium-22 (Na-22) Photopeak\n$E_0 = {E2_peak*1000:.1f}$ keV ({E2_peak:.3f} MeV)\nFWHM = {fwhm2*1000:.1f} keV | Res = {res2:.2f}%',
-                    xy=(E2_peak, counts2), xytext=(E2_peak + 0.22, max_c * 0.82),
-                    arrowprops=dict(facecolor='#d62728', edgecolor='#990000', width=1.6, headwidth=6.5, shrink=0.05),
-                    fontsize=10, fontweight='bold', color='#990000',
-                    bbox=dict(boxstyle='round,pad=0.45', facecolor='#ffe6e6', edgecolor='#d62728', alpha=0.95))
-
-        # Annihilation peak callout box
-        if np.any(na22_511_m):
-            p1_sub = np.argmax(counts[na22_511_m])
-            p1_idx = np.where(na22_511_m)[0][p1_sub]
-            E1_peak = centers_mev[p1_idx]
-            counts1 = counts[p1_idx]
-            fwhm1, _, _ = find_fwhm(centers_mev, counts, p1_idx)
-
-            ax.scatter([E1_peak], [counts1], color='#2ca02c', s=80, zorder=6)
-            ax.annotate(f'Na-22 511 keV Annihilation Peak\n$E = {E1_peak*1000:.1f}$ keV\nFWHM = {fwhm1*1000:.1f} keV',
-                        xy=(E1_peak, counts1), xytext=(E1_peak - 0.38, max_c * 0.65),
-                        arrowprops=dict(facecolor='#2ca02c', edgecolor='#006600', width=1.6, headwidth=6.5, shrink=0.05),
-                        fontsize=9.5, fontweight='bold', color='#006600',
-                        bbox=dict(boxstyle='round,pad=0.45', facecolor='#e6ffe6', edgecolor='#2ca02c', alpha=0.95))
-
-        report_lines.append(f"Source Element / Isotope: Sodium-22 (Na-22)")
-        report_lines.append(f"Photopeak Energy     : {E2_peak*1000:.2f} keV (Theoretical: 1274.5 keV)")
-        report_lines.append(f"Photopeak FWHM       : {fwhm2*1000:.2f} keV ({res2:.2f}% resolution)")
-
-        title_text = "Sodium-22 ($^{22}$Na) Gamma-Ray Photopeaks Spectrum in NaI(Tl) Spectrometer"
-        if total_events is not None:
-            title_text += f"\n[Simulated Events: {total_events:,}]"
-        ax.set_title(title_text, fontsize=14, fontweight='bold', pad=10)
 
     elif is_cs137:
         iso_filename = "Cs137_spectrum.png"

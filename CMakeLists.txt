@@ -162,7 +162,7 @@ target_link_libraries(NaISpectrometer ${Geant4_LIBRARIES})
 # Copy macro files to the build directory.
 #
 # When you run the executable from the build directory, it needs to find
-# the .mac files (init_vis.mac, run.mac, etc.). This command copies all
+# the .mac files (init_vis.mac, run_cs137.mac, etc.). This command copies all
 # macro files from the source tree to the build directory at configure time.
 #
 # file(GLOB ...) collects all .mac files from the macros/ directory.
@@ -175,7 +175,6 @@ target_link_libraries(NaISpectrometer ${Geant4_LIBRARIES})
 #----------------------------------------------------------------------------
 file(GLOB MACRO_FILES ${PROJECT_SOURCE_DIR}/macros/*.mac)
 file(COPY ${MACRO_FILES} DESTINATION ${PROJECT_BINARY_DIR})
-file(COPY ${PROJECT_SOURCE_DIR}/scripts DESTINATION ${PROJECT_BINARY_DIR})
 
 #----------------------------------------------------------------------------
 # Create output directory in the build tree.

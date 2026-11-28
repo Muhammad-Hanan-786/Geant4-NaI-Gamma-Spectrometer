@@ -179,9 +179,9 @@ int main(int argc, char** argv)
         // A macro file WAS provided as argv[1].
         // We execute it non-interactively and then exit immediately.
         //
-        // Example: ./NaISpectrometer run.mac
+        // Example: ./NaISpectrometer macros/run_cs137.mac
         //
-        // The macro file (e.g., run.mac) typically contains:
+        // The macro file (e.g., run_cs137.mac) typically contains:
         //   /run/initialize
         //   /gun/particle gamma
         //   /gun/energy 662 keV

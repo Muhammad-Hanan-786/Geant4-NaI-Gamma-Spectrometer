@@ -33,7 +33,7 @@ private:
     G4GeneralParticleSource* fGPS;
 
     bool fUseGPS;
-    G4String fSourceMode; // "Gun", "GPS", "Cs137", "Co60"
+    G4String fSourceMode; // "Gun", "GPS", "Cs137", "Co60", "Ba133"
 
     PrimaryGeneratorMessenger* fMessenger;
 };

@@ -19,6 +19,7 @@ An advanced Monte Carlo simulation framework developed using **Geant4** (C++17) 
 - **Authentic Gamma Spectra Generation**:
   - **Cobalt-60 ($^{60}\text{Co}$)**: Dual cascade photopeaks ($E_1 = 1.1732\text{ MeV}$, $E_2 = 1.3325\text{ MeV}$) and coincidence sum peak ($E_{\text{sum}} = 2.505\text{ MeV}$).
   - **Cesium-137 ($^{137}\text{Cs}$)**: Monoenergetic photopeak ($661.66\text{ keV}$), Compton edge ($477.6\text{ keV}$), and backscatter peak ($184.3\text{ keV}$).
+  - **Barium-133 ($^{133}\text{Ba}$)**: Primary photopeak ($356.01\text{ keV}$).
   - Realistic energy resolution smearing ($\sigma(E) \propto \sqrt{E}$).
 
 ---
@@ -27,8 +28,9 @@ An advanced Monte Carlo simulation framework developed using **Geant4** (C++17) 
 
 ```text
 NaISpectrometer/
-├── CMakeLists.txt              # Build configuration (Geant4 11.4.2, C++17)
+├── CMakeLists.txt              # Build configuration (Geant4 11.x, C++17)
 ├── README.md                   # Project documentation
+├── main.cpp                    # Application entry point
 │
 ├── include/                    # Class header files (.hh)
 │   ├── DetectorConstruction.hh
@@ -55,20 +57,13 @@ NaISpectrometer/
 ├── macros/                     # Simulation macro files
 │   ├── run_co60.mac            # Cobalt-60 simulation macro
 │   ├── run_cs137.mac           # Cesium-137 simulation macro
-│   ├── run_am241.mac           # Americium-241 simulation macro
 │   ├── run_ba133.mac           # Barium-133 simulation macro
-│   ├── run_na22.mac            # Sodium-22 simulation macro
-│   ├── init.mac                # Initialization macro
-│   └── vis.mac                 # OpenGL / Qt visualization macro
+│   ├── init_vis.mac            # Initialization & visualization macro
+│   ├── vis.mac                 # OpenGL / Qt visualization macro
+│   └── gui.mac                 # Qt GUI toolbar macro
 │
-├── analysis/                   # Python analysis & plotting tools
-│   ├── plot_spectrum.py        # Peak fitting, FWHM, and plot generator
-│   └── spectrum_analysis.py    # Quantitative spectrum analysis tool
-│
-├── docs/                       # Physics and detector documentation
-│   ├── physics.md              # Physics processes & models
-│   ├── detector.md             # Geometry specs & material properties
-│   └── analysis.md             # Spectrum analysis equations
+├── analysis/                   # Python analysis & plotting tool
+│   └── plot_spectrum.py        # Peak fitting, FWHM, and plot generator
 │
 └── build/                      # CMake build output directory
     └── output/                 # Generated plots, reports, and ROOT files
@@ -109,6 +104,9 @@ Execute macros directly from the project root directory:
 
 # Run Cesium-137 simulation (100,000 events)
 ./build/NaISpectrometer macros/run_cs137.mac
+
+# Run Barium-133 simulation (100,000 events)
+./build/NaISpectrometer macros/run_ba133.mac
 ```
 
 ### 2. Interactive GUI Mode

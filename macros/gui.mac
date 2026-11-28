@@ -14,7 +14,7 @@
 #       It is silently ignored in terminal mode.
 #
 # Qt GUI layout:
-#   [Run 100]  [Run 1000]  [Run 10000]  |  [Cs137]  [Co60]  [Am241]  [Na22]
+#   [Run 100]  [Run 1000]  [Run 10000]  |  [Cs137]  [Co60]  [Ba133]
 #   [Draw Geometry]  [Clear Tracks]
 #============================================================================
 
@@ -30,27 +30,16 @@
 /gui/addButton "Run 100000" "/run/beamOn 100000"
 
 # ── Source selection buttons ───────────────────────────────────────────────────
-# Quick buttons to switch between common gamma sources.
-# Each button sets the particle gun energy for a specific source.
+# Quick buttons to switch between the report's gamma calibration sources.
 #
-# Cs-137: Single gamma line at 661.66 keV (simplified to 662 keV)
-#         Most common calibration source for NaI detectors.
-/gui/addButton "Cs-137 (662 keV)"  "/gun/energy 662 keV"
+# Cs-137: Single gamma line at 661.66 keV
+/gui/addButton "Cs-137 (662 keV)"  "/NaI/gen/source Cs137"
 
-# Co-60: Two gamma lines at 1173.2 keV and 1332.5 keV.
-#        Click "Co-60 Line1" then Run, then "Co-60 Line2" then Run.
-/gui/addButton "Co-60 Line1 (1173 keV)"  "/gun/energy 1173 keV"
-/gui/addButton "Co-60 Line2 (1332 keV)"  "/gun/energy 1332 keV"
+# Co-60: Cascade gamma lines at 1.1732 MeV and 1.3325 MeV
+/gui/addButton "Co-60 (1173 & 1332 keV)"  "/NaI/gen/source Co60"
 
-# Am-241: Low-energy gamma at 59.54 keV.
-#         Tests photoelectric dominance at low energy.
-/gui/addButton "Am-241 (59.5 keV)"  "/gun/energy 59.5 keV"
-
-# Na-22: Gamma at 1274.5 keV + two 511 keV annihilation gammas (from β+).
-#        Here we only shoot the 1274.5 keV line (primary gamma).
-#        The annihilation gammas require a more complex source simulation.
-/gui/addButton "Na-22 (1274.5 keV)" "/gun/energy 1274.5 keV"
-/gui/addButton "Na-22 (511 keV)"    "/gun/energy 511 keV"
+# Ba-133: Primary gamma line at 356.01 keV
+/gui/addButton "Ba-133 (356 keV)"  "/NaI/gen/source Ba133"
 
 # ── Visualisation control buttons ─────────────────────────────────────────────
 /gui/addButton "Draw Geometry"   "/vis/drawVolume"
@@ -61,6 +50,6 @@
 # Quick buttons to switch between standard detector sizes.
 # After clicking, you must reinitialise: /run/reinitializeMaterials + /run/initialize
 
-/gui/addButton "Crystal 3x3 in"   "/NaI/det/setCrystalRadius 3.81 cm"
-/gui/addButton "Crystal 4x4 in"   "/NaI/det/setCrystalRadius 5.08 cm"
+/gui/addButton "Crystal 3x3 in"   "/NaI/detector/crystalRadius 3.81 cm"
+/gui/addButton "Crystal 4x4 in"   "/NaI/detector/crystalRadius 5.08 cm"
 /gui/addButton "Reinitialize"      "/run/reinitializeMaterials"

@@ -79,26 +79,6 @@ void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event)
         fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., -15. * cm));
         fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0., 0., 1.));
         fParticleGun->GeneratePrimaryVertex(event);
-    } else if (fSourceMode == "Am241") {
-        // Am-241 decay gamma: 59.54 keV
-        G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
-        G4ParticleDefinition* gamma = particleTable->FindParticle("gamma");
-        fParticleGun->SetParticleDefinition(gamma);
-
-        fParticleGun->SetParticleEnergy(59.54 * keV);
-        fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., -15. * cm));
-        fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0., 0., 1.));
-        fParticleGun->GeneratePrimaryVertex(event);
-    } else if (fSourceMode == "Na22") {
-        // Na-22 decay gammas: 511 keV annihilation & 1274.5 keV photopeak
-        G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
-        G4ParticleDefinition* gamma = particleTable->FindParticle("gamma");
-        fParticleGun->SetParticleDefinition(gamma);
-
-        fParticleGun->SetParticleEnergy(1274.5 * keV);
-        fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., -15. * cm));
-        fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0., 0., 1.));
-        fParticleGun->GeneratePrimaryVertex(event);
     } else if (fUseGPS) {
         fGPS->GeneratePrimaryVertex(event);
     } else {

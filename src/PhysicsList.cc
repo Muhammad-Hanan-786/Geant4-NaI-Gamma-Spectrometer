@@ -20,7 +20,7 @@
  *    Compton scattering (with atomic electron Doppler broadening), Rayleigh scattering,
  *    Pair production, Ionisation (Livermore/Penelope models), and Bremsstrahlung.
  * 2. G4DecayPhysics: Handles unstable particle decays (muons, pions, taus).
- * 3. G4RadioactiveDecayPhysics: Simulates full nuclear decay chains (e.g. Cs-137, Co-60, Na-22).
+ * 3. G4RadioactiveDecayPhysics: Simulates full nuclear decay chains (e.g. Cs-137, Co-60, Ba-133).
  */
 PhysicsList::PhysicsList() 
     : G4VModularPhysicsList(),

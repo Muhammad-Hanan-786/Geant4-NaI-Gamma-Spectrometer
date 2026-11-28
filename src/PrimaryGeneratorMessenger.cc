@@ -21,9 +21,9 @@ PrimaryGeneratorMessenger::PrimaryGeneratorMessenger(PrimaryGeneratorAction* gen
     fUseGPSCmd->SetDefaultValue(false);
 
     fSourceCmd = new G4UIcmdWithAString("/NaI/gen/source", this);
-    fSourceCmd->SetGuidance("Set primary generator source mode (Cs137, Co60, Ba133, Am241, Na22, Eu152, Gun, GPS).");
+    fSourceCmd->SetGuidance("Set primary generator source mode (Cs137, Co60, Ba133, Gun, GPS).");
     fSourceCmd->SetParameterName("sourceMode", false);
-    fSourceCmd->SetCandidates("Cs137 Co60 Ba133 Am241 Na22 Eu152 Gun GPS");
+    fSourceCmd->SetCandidates("Cs137 Co60 Ba133 Gun GPS");
 }
 
 PrimaryGeneratorMessenger::~PrimaryGeneratorMessenger()

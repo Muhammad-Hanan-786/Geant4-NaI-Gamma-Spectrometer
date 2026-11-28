@@ -1,5 +1,5 @@
 #============================================================================
-# Cs137.mac — Validation Macro for 662 keV Gamma Spectroscopy
+# run_cs137.mac — Validation Macro for 662 keV Gamma Spectroscopy
 #============================================================================
 
 /run/initialize
